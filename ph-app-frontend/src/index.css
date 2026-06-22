@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-prados-emerald: #2D5A4A;
+  --color-prados-teal: #4ECDC4;
+  --color-prados-lime: #A8C686;
+  --color-prados-dark: #1A1A1A;
+  --color-prados-gray: #8A8A8A;
+  
+  --font-elegant: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: #f9fafb; /* bg-gray-50 */
+    color: #1A1A1A; /* prados-dark */
+    font-family: "Inter", sans-serif;
+  }
+
+  h1, h2, h3, .font-elegant {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+/* Custom components using standard CSS + Tailwind variables */
+.btn-prados-primary {
+  background-color: var(--color-prados-emerald);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-prados-primary:hover {
+  background-color: color-mix(in srgb, var(--color-prados-emerald), transparent 10%);
+}
+
+.card-prados {
+  background-color: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border-width: 1px;
+  border-color: #f3f4f6; /* gray-100 */
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+  transition: all 0.3s;
+}
+
+.card-prados:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+}

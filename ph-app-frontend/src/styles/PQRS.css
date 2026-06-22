@@ -1,0 +1,483 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   PQRS Page Styles - Peticiones, Quejas, Reclamos, Sugerencias
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.pqrs-container {
+  padding: 24px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: calc(100vh - 80px);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.pqrs-container.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #555;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f0f0f0;
+  border-top: 4px solid #4a90e2;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ═══ Header ═══ */
+
+.pqrs-header {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pqrs-header h1 {
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.pqrs-stats {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.pqrs-stats strong {
+  color: #4a90e2;
+  font-weight: 600;
+}
+
+/* ═══ Filters ═══ */
+
+.pqrs-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-select {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 150px;
+}
+
+.filter-select:hover {
+  border-color: #4a90e2;
+  background-color: #f8fafb;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.refresh-btn {
+  padding: 10px 16px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+  background: #357abd;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.refresh-btn:active {
+  transform: translateY(0);
+}
+
+/* ═══ Empty State ═══ */
+
+.empty-state {
+  background: white;
+  padding: 48px;
+  border-radius: 12px;
+  text-align: center;
+  color: #888;
+  font-size: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ═══ Table Wrapper ═══ */
+
+.pqrs-table-wrapper {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.pqrs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.pqrs-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.pqrs-table th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pqrs-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.pqrs-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.pqrs-table tbody tr:hover {
+  background-color: #f5f7fa;
+  box-shadow: inset 0 0 0 1px rgba(74, 144, 226, 0.1);
+}
+
+/* ═══ Row States ═══ */
+
+.pqrs-table tbody tr.pqrs-pendiente {
+  border-left: 4px solid #f39c12;
+}
+
+.pqrs-table tbody tr.pqrs-en_proceso {
+  border-left: 4px solid #3498db;
+}
+
+.pqrs-table tbody tr.pqrs-resuelta {
+  border-left: 4px solid #27ae60;
+}
+
+.pqrs-table tbody tr.pqrs-cerrada {
+  border-left: 4px solid #95a5a6;
+  background-color: #f8f9fa;
+}
+
+/* ═══ Cell Styles ═══ */
+
+.caso-id {
+  font-family: 'Courier New', monospace;
+  color: #7f8c8d;
+  font-size: 12px;
+}
+
+.fecha {
+  color: #666;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.descripcion {
+  color: #555;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: help;
+}
+
+/* ═══ Badges ═══ */
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* ─── Priority Badges ─── */
+
+.badge-alta {
+  background-color: #fee;
+  color: #c33;
+  border-left: 3px solid #c33;
+}
+
+.badge-media {
+  background-color: #fef8e7;
+  color: #f39c12;
+  border-left: 3px solid #f39c12;
+}
+
+.badge-baja {
+  background-color: #e7f5ee;
+  color: #27ae60;
+  border-left: 3px solid #27ae60;
+}
+
+/* ─── Type Badges ─── */
+
+.tipo-peticion {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.tipo-queja {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.tipo-reclamo {
+  background-color: #fff3e0;
+  color: #e65100;
+}
+
+.tipo-sugerencia {
+  background-color: #f3e5f5;
+  color: #6a1b9a;
+}
+
+/* ─── Category Badges ─── */
+
+.categoria-mantenimiento {
+  background-color: #ede7f6;
+  color: #511f7d;
+}
+
+.categoria-seguridad {
+  background-color: #fce4ec;
+  color: #880e4f;
+}
+
+.categoria-administrativo {
+  background-color: #e0f2f1;
+  color: #004d40;
+}
+
+.categoria-convivencia {
+  background-color: #f1f8e9;
+  color: #33691e;
+}
+
+.categoria-otro {
+  background-color: #eeeeee;
+  color: #424242;
+}
+
+/* ═══ Estado Select ═══ */
+
+.estado-select {
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 110px;
+}
+
+.estado-select:hover {
+  border-color: #4a90e2;
+}
+
+.estado-select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+}
+
+.estado-pendiente {
+  background-color: #fffacd;
+}
+
+.estado-en_proceso {
+  background-color: #e1f5ff;
+}
+
+.estado-resuelta {
+  background-color: #c8e6c9;
+}
+
+.estado-cerrada {
+  background-color: #f5f5f5;
+}
+
+/* ═══ Acciones Column ═══ */
+
+.acciones {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-ver {
+  padding: 6px 12px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-ver:hover {
+  background: #357abd;
+  transform: scale(1.05);
+}
+
+.btn-ver:active {
+  transform: scale(0.98);
+}
+
+/* ═══ Error Message ═══ */
+
+.error-message {
+  background-color: #ffebee;
+  border-left: 4px solid #c62828;
+  padding: 12px 16px;
+  border-radius: 4px;
+  color: #b71c1c;
+  margin-bottom: 16px;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ═══ Responsive Design ═══ */
+
+@media (max-width: 1024px) {
+  .pqrs-table {
+    font-size: 13px;
+  }
+
+  .pqrs-table th,
+  .pqrs-table td {
+    padding: 10px 12px;
+  }
+
+  .descripcion {
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pqrs-container {
+    padding: 12px;
+  }
+
+  .pqrs-header {
+    padding: 16px;
+  }
+
+  .pqrs-header h1 {
+    font-size: 24px;
+  }
+
+  .pqrs-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-select,
+  .refresh-btn {
+    width: 100%;
+  }
+
+  .pqrs-table {
+    font-size: 12px;
+  }
+
+  .pqrs-table th,
+  .pqrs-table td {
+    padding: 8px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .case-id {
+    font-size: 11px;
+  }
+
+  .descripcion {
+    display: none;
+  }
+
+  .estado-select {
+    font-size: 12px;
+    padding: 4px 6px;
+    min-width: auto;
+  }
+
+  .btn-ver {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pqrs-header h1 {
+    font-size: 20px;
+  }
+
+  .pqrs-stats {
+    font-size: 12px;
+  }
+
+  .pqrs-table {
+    font-size: 11px;
+  }
+
+  .pqrs-table th,
+  .pqrs-table td {
+    padding: 6px;
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .caso-id {
+    font-size: 10px;
+  }
+
+  .fecha {
+    font-size: 11px;
+  }
+
+  .btn-ver {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+}
